@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从做卡牌到定规则：生成式 AI 如何重写游戏开发者的技能图谱 · INT6140 个人作品集</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--teal:#0f766e;--teal-bg:#ecfdf5;--bg:#f8fafc;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+a{color:var(--teal)}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{background:#0f172a;color:#fff;padding:76px 0 64px}
+header .wrap{max-width:900px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#5eead4;margin-bottom:20px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.35;margin:0 0 20px;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:17px;color:#cbd5e1;max-width:680px;margin:0 0 28px}
+.thesis{border-left:3px solid #2dd4bf;padding-left:18px;color:#f8fafc;font-size:15px;max-width:700px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;align-items:center;min-height:54px;font-size:13px}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:16px 0}
+nav a:hover{color:var(--teal)}
+nav .play{margin-left:auto;background:var(--teal);color:#fff;padding:7px 14px;border-radius:6px;text-decoration:none}
+main{padding:40px 0 60px}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 38px;margin-bottom:24px}
+.chap-no{font-size:12px;color:var(--teal);letter-spacing:.2em;font-weight:700;margin-bottom:8px}
+h2{font-size:22px;margin:0 0 22px;line-height:1.4}
+.chapter p{margin:0 0 17px;font-size:15.5px}
+.chapter p:last-child{margin-bottom:0}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:24px}
+.figure h3{font-size:16px;margin:0 0 4px}
+.figure .cap{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+svg.chart{width:100%;height:auto;display:block}
+.refs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 38px;margin-bottom:24px}
+.refs ol{padding-left:22px;margin:0;font-size:13.5px;color:#334155}
+.refs li{margin-bottom:10px;line-height:1.7}
+.disclose{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:28px 34px}
+.disclose h2{font-size:18px;margin-top:0}
+.disclose p{font-size:13.5px;margin:0 0 12px;color:#78350f}
+footer{background:#0f172a;color:#94a3b8;padding:34px 0;font-size:13px}
+footer a{color:#5eead4}
+@media(max-width:640px){.chapter,.figure,.refs{padding:24px 20px}header{padding:56px 0 46px}}
+@media print{nav{display:none}header{background:#fff;color:#000;padding:20px 0}h1,.lede,.thesis,.kicker{color:#000}.chapter,.figure,.refs{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">INT6140 · Individual ePortfolio · Tianlinx</div>
+<h1>从做卡牌到定规则：生成式 AI 如何重写游戏开发者的技能图谱</h1>
+<p class="lede">以个人项目《尖塔回声》为个案，考察生成式 AI 如何改变游戏开发者的职能重心。</p>
+<p class="thesis">主论点：生成式 AI 并未取代游戏开发者，而是将其工作重心由内容生产推移至规则设定、方案筛选与结果担责；表面上是效率解放，实质上是判断与责任向人的集中。</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#s1">职业画像</a><a href="#s2">技术剖析</a><a href="#s3">福祉设计</a><a href="#s4">反思路线图</a><a href="#refs">参考文献</a><a href="#ai">AI 声明</a>
+<a class="play" href="https://tianlinx.github.io/spire-echoes/" target="_blank" rel="noopener">试玩游戏 ↗</a>
+</div></nav>
+<main><div class="wrap">
+<section id="s1" class="chapter"><div class="chap-no">01</div><h2>一、从手搓一个游戏说起</h2>
+<p>2024 年，我独立完成毕业设计：一款以防范网络诈骗为主题的 Unity 像素风 RPG 闯关游戏。剧情、关卡与角色设定均由本人设计实现。彼时我将能力等同于对每一处细节的亲手完成，并以此区分作品与课程作业。</p>
+<p>此后的 spire-echoes 则不同。这是一个单文件、零依赖的网页卡牌游戏，迭代至 v0.1.7，包含四套职业机制，经过多轮卡牌扩充与经济系统重做。该项目未依托分发平台，仅有两个 star，但可通过链接直接运行。</p>
+<p>两个项目的对照引出一个问题：为何投入大量手工的项目未带来取舍能力的提升，而结构更轻的项目反而要求持续判断？差别不在技术难度，而在对自身工作定位的理解。毕业设计阶段，我将价值归于亲手完成的每一行代码；卡牌开发阶段，价值判断转向对具体内容的取舍，即决定哪张卡值得保留。</p>
+<p>由此形成的未来工作观是：职业准备的重心应放在判断能力上，而非可被工具整体替代的执行技能上。</p>
+</section><section id="s2" class="chapter"><div class="chap-no">02</div><h2>二、锯齿边界：AI 给的并不是平均水平</h2>
+<p>程序化内容生成（PCG）并不是新概念。Togelius 等（2011）早已建立分类框架：生成什么内容、用什么表示、如何评价质量。生成式 AI 的差别在于，它把内容生成从显式的规则系统换成概率采样。开发者不再逐条写规则，而是写提示词，再等待结果。</p>
+<p>效率提升已有实证依据。Peng 等（2023）的对照实验显示，使用 Copilot 的开发者完成 HTTP 服务器任务快 55.8%。Dell'Acqua 等（2023）对 758 名咨询顾问的研究则揭示出边界效应：在 AI 能力范围内，参与者多完成 12.2% 的任务，速度快 25.1%；任务一旦越界，使用者的正确率反而下降 19%。生成速度提高的同时，错误结论的可信外观也随之增强。</p>
+<p>Brynjolfsson 等（2025）进一步区分了受益群体。其对 5172 名客服人员的追踪显示，AI 使每小时解决的问题数平均提高 15%，增益集中于低技能与低经验者；高技能组提升有限，输出质量略有下降。由此，AI 缩小了新手与熟练者之间的差距，但并未将中等水平提升至专家水平。</p>
+<p>将两个项目并列，边界效应便可落到具体开发场景。毕业设计中，防诈骗主题须融入剧情、关卡与角色设定；NPC 对话、碰撞判定与子弹运行均需先建模、再实现，并最终通过功能测试。该阶段判断与实现相互交织：既要评估玩家能否在通关过程中形成对诈骗手法的辨识能力，又须亲手完成机制实现。</p>
+<p>卡牌项目中，判断与实现首次分离。AI 可以生成文案与数值草案，但卡牌强度是否破坏平衡、事件选项是否损害玩家体验，并无既定标准，只能依靠试玩与反复讨论。工具提供的多是表面合理的候选方案，其可玩性仍需人工验证。在项目实践中，耗时最多的环节不是生成卡牌，而是筛选与淘汰卡牌，这一环节无法交由工具完成。</p>
+<p>游戏开发的特殊之处在于产出形态。客服答复存在正误标准，咨询报告可由客户验收，而游戏的最终产物是一种体验。技术要求上的正确与玩法层面的有趣并不等价，边界因而更难识别：系统不会提示使用者何时已越界。宏观数据亦呈现相同趋势。Cazzaniga 等（2024）估计，全球约 40% 的岗位受 AI 影响，发达经济体约 60%，低收入经济体约 26%；女性与高学历者暴露度较高，年长劳动者在转岗与技能更新上面临更大困难。IGDA 与 Western University（2023）的开发者调查显示，28% 的受访者经历 crunch，赶工期间 30% 每周工作超过 60 小时，自由职业者中 17% 超过 80 小时；同年约 10500 名从业者被裁。自工业革命将手艺拆分为工序、流水线将工序拆分为动作以来，技术演进持续剥离执行方式，并把目标设定的问题留给劳动者。生成式 AI 将这一过程扩展至认知劳动，判断能力的相对价值因此上升。</p>
+</section><section id="s3" class="chapter"><div class="chap-no">03</div><h2>三、确认台：把速度红利换成时间红利</h2>
+<p>本文不采用泛化的关怀倡议。这类主张缺乏可执行机制，难以构成有效的设计方案。</p>
+<p>本文提出的方案为确认台。它包含两个层面：虚拟工作区内的一组交互，以及写入版本库的一条规则。凡由 AI 生成的内容，包括卡面文案、数值草案与本地化初稿，在进入正式版本前均须经过明确的确认动作，并留下三项记录：确认人、修改内容与修改理由。</p>
+<p>方案原型来自笔者的游戏项目。自 v0.1.3 起，地图路径与事件选项改为两步操作，即选中后确认；v0.1.6 将奖励选卡同样改为两步。修改的起因是误触：单次点击即进入战斗会招致玩家不满。在实现过程中可以发现，这一额外步骤所确立的原则是重要决策不应依赖无意识的点击。AI 工作流中恰恰缺少此类环节。生成成本趋近于零之后，个体最容易丧失的并非工作量，而是对自身决策的感知。</p>
+<p>确认台同时回应署名问题。IGDA 与 Western University（2023）的数据显示，仅 48% 的工作室具备正式署名政策；当被问及若在作品上线前离职、姓名是否仍会出现在名单中时，表示有信心者由 71% 降至 41%。归属感的流失往往并非源于裁员本身，而是贡献的可见性下降。确认台将每次修改留存于版本库，为参与者提供可追溯的贡献凭证，其性质更接近记录机制而非情感补偿。</p>
+<p>第三项规则为冻结线。笔者始终将 spire-echoes 的版本号维持在 0.1.x，未推进至 1.0。实现效率提高后，通常的做法是将节省的时间投入更多内容生产，包括新增卡牌、敌人与活动。本文采取了不同处理：将节省的时间冻结为缓冲，用于试玩、删减与休息。若不主动将速度收益转换为时间缓冲，此类收益很可能转化为下一轮赶工的资源。Cazzaniga 等（2024）指出，年长劳动者适应新技术的难度更高。对于预期长期从事该行业的人而言，保留用于恢复与再学习的时间，属于职业持续性的条件，而非单纯的福利安排。</p>
+</section><section id="s4" class="chapter"><div class="chap-no">04</div><h2>四、三次转折与一张路线图</h2>
+<p>反思采用四步框架：事件、旧假设、新证据与修正。</p>
+<p>第一次事件为毕业设计。原有假设是：能力等同于每一处均由本人完成。后续卡牌开发提供了新证据：实现环节可由工具承担，判断环节则不能。据此修正，将亲手实现由目标降格为手段，把精力转向需要本人决策的环节。</p>
+<p>第二次事件为职业更名。原有假设是：致敬应当沿用原有名称。新证据来自同人创作的边界：玩法框架可供学习，名称与剧情不应直接移植。修正措施为更换名称并补充原创世界观。由此认识到，确权并非仅属大型机构的事务，独立开发者同样需要持续处理这一问题。</p>
+<p>第三次事件为交互调整。原有假设是：流程越顺畅越好。新证据为误触现象。修正措施是在关键环节重新引入必要摩擦。这一改动后来成为上文确认台方案的原型，即游戏开发中的经验被转用于工作机制的设想。</p>
+<p>三次转折反映出同一方向的变化：工作重心持续由执行转向判断。</p>
+<p>行动安排如下。0 至 6 个月内，将 spire-echoes 整理为可验证的 AI 协作样本：每次由 AI 生成的内容、删除的内容及删除理由，均记入版本日志，只记录实际操作。6 至 12 个月，邀请一至两名合作者试用确认台，检验署名与冻结线机制在小团队中的可行性，并依据反馈调整。1 至 2 年内，计划进入游戏行业从事系统设计或技术策划；在求职陈述中，重点不是编码能力，而是对内容取舍的判断及其依据。</p>
+<p>生成式 AI 降低了编码的实施门槛，判断能力以及对判断结果负责的意愿，仍未因工具普及而变得容易。</p>
+</section>
+<div class="figure"><h3>图 1 · 技能雷达图：从产出到判断</h3><p class="cap">六维为示意性自评，用于呈现技能重心迁移，不作为实证数据。</p><svg viewBox="0 0 420 350" role="img" aria-label="技能雷达图：传统开发者与 AI 协作者的六维自评对比" class="chart">
+<title>技能雷达图</title><desc>六维示意性自评，非实证数据</desc>
+<polygon points="210.0,148.0 229.1,159.0 229.1,181.0 210.0,192.0 190.9,181.0 190.9,159.0" fill="none" stroke="#d9e2ea" stroke-width="1"/><polygon points="210.0,126.0 248.1,148.0 248.1,192.0 210.0,214.0 171.9,192.0 171.9,148.0" fill="none" stroke="#d9e2ea" stroke-width="1"/><polygon points="210.0,104.0 267.2,137.0 267.2,203.0 210.0,236.0 152.8,203.0 152.8,137.0" fill="none" stroke="#d9e2ea" stroke-width="1"/><polygon points="210.0,82.0 286.2,126.0 286.2,214.0 210.0,258.0 133.8,214.0 133.8,126.0" fill="none" stroke="#d9e2ea" stroke-width="1"/><polygon points="210.0,60.0 305.3,115.0 305.3,225.0 210.0,280.0 114.7,225.0 114.7,115.0" fill="none" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="210.0" y2="60.0" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="305.3" y2="115.0" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="305.3" y2="225.0" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="210.0" y2="280.0" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="114.7" y2="225.0" stroke="#d9e2ea" stroke-width="1"/><line x1="210" y1="170" x2="114.7" y2="115.0" stroke="#d9e2ea" stroke-width="1"/>
+<polygon points="210.0,71.0 257.6,142.5 276.7,208.5 210.0,258.0 171.9,192.0 162.4,142.5" fill="#94a3b8" fill-opacity="0.14" stroke="#94a3b8" stroke-width="2"/>
+<polygon points="210.0,126.0 295.7,120.5 295.7,219.5 210.0,258.0 124.3,219.5 133.8,126.0" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="2"/>
+<circle cx="210.0" cy="71.0" r="3" fill="#94a3b8"/><circle cx="257.6" cy="142.5" r="3" fill="#94a3b8"/><circle cx="276.7" cy="208.5" r="3" fill="#94a3b8"/><circle cx="210.0" cy="258.0" r="3" fill="#94a3b8"/><circle cx="171.9" cy="192.0" r="3" fill="#94a3b8"/><circle cx="162.4" cy="142.5" r="3" fill="#94a3b8"/><circle cx="210.0" cy="126.0" r="3.5" fill="#0f766e"/><circle cx="295.7" cy="120.5" r="3.5" fill="#0f766e"/><circle cx="295.7" cy="219.5" r="3.5" fill="#0f766e"/><circle cx="210.0" cy="258.0" r="3.5" fill="#0f766e"/><circle cx="124.3" cy="219.5" r="3.5" fill="#0f766e"/><circle cx="133.8" cy="126.0" r="3.5" fill="#0f766e"/><text x="210.0" y="33.6" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">代码产出</text><text x="328.1" y="101.8" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">规则设计</text><text x="328.1" y="238.2" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">质量判断</text><text x="210.0" y="306.4" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">调试验证</text><text x="91.9" y="238.2" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">署名确权</text><text x="91.9" y="101.8" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#475569">协作节奏</text>
+<g transform="translate(24,318)">
+<rect x="0" y="0" width="12" height="3" fill="#94a3b8"/><text x="18" y="6" font-size="12" fill="#475569">传统执行者</text>
+<rect x="112" y="0" width="12" height="3" fill="#0f766e"/><text x="130" y="6" font-size="12" fill="#475569">AI 协作者</text>
+</g></svg></div>
+<div class="figure"><h3>图 2 · 工作流重构：确认台嵌进协作流程</h3><p class="cap">将两步确认从玩家交互移入 AI 协作流程，使判断过程可追溯。</p><svg viewBox="0 0 860 300" role="img" aria-label="工作流重构图：从人写全部到 AI 生成、人确认、版本库留痕" class="chart wide">
+<title>工作流重构图</title><desc>上半为旧流程，下半为引入确认台后的新流程</desc>
+<text x="20" y="30" font-size="13" font-weight="600" fill="#64748b">旧流程：人是唯一产出者</text>
+<g font-size="13" fill="#0f172a">
+<rect x="20" y="48" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="110" y="70" text-anchor="middle">人手写内容</text><text x="110" y="88" text-anchor="middle" font-size="11" fill="#64748b">慢，但每一处都是决定</text>
+<rect x="260" y="48" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="350" y="70" text-anchor="middle">人工试玩</text><text x="350" y="88" text-anchor="middle" font-size="11" fill="#64748b">时间全花在产出上</text>
+<rect x="500" y="48" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="590" y="70" text-anchor="middle">发布</text><text x="590" y="88" text-anchor="middle" font-size="11" fill="#64748b">贡献不可追溯</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" fill="none">
+<line x1="200" y1="74" x2="258" y2="74" marker-end="url(#ar)"/>
+<line x1="440" y1="74" x2="498" y2="74" marker-end="url(#ar)"/>
+</g>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs>
+<text x="20" y="158" font-size="13" font-weight="600" fill="#0f766e">新流程：确认台把判断留下，把产出交出去</text>
+<g font-size="13" fill="#0f172a">
+<rect x="20" y="178" width="175" height="56" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="107" y="200" text-anchor="middle">AI 生成候选</text><text x="107" y="218" text-anchor="middle" font-size="11" fill="#0f766e">卡面 / 数值 / 本地化</text>
+<rect x="245" y="178" width="175" height="56" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="332" y="200" text-anchor="middle" font-weight="600">确认台</text><text x="332" y="218" text-anchor="middle" font-size="11" fill="#0f766e">谁确认 / 改了什么 / 为什么</text>
+<rect x="470" y="178" width="175" height="56" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="557" y="200" text-anchor="middle">版本库留痕</text><text x="557" y="218" text-anchor="middle" font-size="11" fill="#0f766e">可查的署名证据</text>
+<rect x="695" y="178" width="145" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="767" y="200" text-anchor="middle">冻结线</text><text x="767" y="218" text-anchor="middle" font-size="11" fill="#64748b">速度换时间</text>
+</g>
+<g stroke="#0f766e" stroke-width="1.5" fill="none">
+<line x1="195" y1="206" x2="243" y2="206" marker-end="url(#ar2)"/>
+<line x1="420" y1="206" x2="468" y2="206" marker-end="url(#ar2)"/>
+<line x1="645" y1="206" x2="693" y2="206" marker-end="url(#ar2)"/>
+</g>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0f766e" stroke-width="1.5"/></marker></defs>
+<text x="20" y="274" font-size="12" fill="#64748b">原型来自 spire-echoes v0.1.3 与 v0.1.6 的两步确认交互</text>
+</svg></div>
+<div class="figure"><h3>图 3 · 从手搓到判断：两个项目的对照</h3><p class="cap">左边是纯手搓的毕业设计，右边是引入 AI 协作后的卡牌游戏。对比的是工作重心，不是技术高低。</p><svg viewBox="0 0 860 230" role="img" aria-label="对照图：手搓的 Unity 毕业设计与 AI 协作下的卡牌游戏" class="chart wide">
+<title>两个项目的对照</title><desc>左侧为纯手搓的 Unity 像素 RPG 毕业设计，右侧为 AI 协作下的网页卡牌游戏；对比的是工作重心，不是技术高低</desc>
+<g font-size="13" fill="#0f172a">
+<rect x="20" y="30" width="380" height="130" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="40" y="58" font-weight="600">Unity 像素 RPG 闯关游戏</text>
+<text x="40" y="82" font-size="12" fill="#64748b">毕业设计 · 纯手搓</text>
+<text x="40" y="112" font-size="12">工作重心：实现每一处</text>
+<text x="40" y="140" font-size="12">价值判断：每一处都是我做的</text>
+<rect x="460" y="30" width="380" height="130" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="480" y="58" font-weight="600" fill="#0f766e">spire-echoes 网页卡牌游戏</text>
+<text x="480" y="82" font-size="12" fill="#0f766e">单文件零依赖 · v0.1.7</text>
+<text x="480" y="112" font-size="12">工作重心：定规则、挑内容</text>
+<text x="480" y="140" font-size="12">价值判断：哪张卡好玩，我说了算</text>
+</g>
+<line x1="405" y1="95" x2="452" y2="95" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ar3)"/>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0f766e" stroke-width="1.5"/></marker></defs>
+<text x="428" y="80" font-size="11" fill="#0f766e" text-anchor="middle">重心变化</text>
+<text x="20" y="194" font-size="12" fill="#64748b">对比的是工作重心的变化，不是技术高低；左侧信息来自作者本人陈述，右侧版本与功能见仓库 CHANGELOG.md</text>
+</svg></div>
+<div class="refs" id="refs"><h2>References</h2><ol><li>Brynjolfsson, E., Li, D., & Raymond, L. (2025). Generative AI at work. The Quarterly Journal of Economics, 140(2), 889–942. https://doi.org/10.1093/qje/qjae044</li><li>Cazzaniga, M., Jaumotte, F., Li, L., Melina, G., Panton, A. J., Pizzinelli, C., Rockall, E., & Tavares, M. M. (2024). Gen-AI: Artificial intelligence and the future of work (IMF Staff Discussion Note No. SDN/2024/001). International Monetary Fund. https://www.imf.org/-/media/files/publications/sdn/2024/english/sdnea2024001.pdf</li><li>Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2023). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality (Harvard Business School Working Paper No. 24-013). Harvard Business School.</li><li>International Game Developers Association, & Western University. (2023). Developer satisfaction survey 2023: Summary report. https://igda.org/?p=8060</li><li>Peng, S., Kalliamvakou, E., Cihon, P., & Demirer, M. (2023). The impact of AI on developer productivity: Evidence from GitHub Copilot. arXiv. https://doi.org/10.48550/arXiv.2302.06590</li><li>Togelius, J., Yannakakis, G. N., Stanley, K. O., & Browne, C. (2011). Search-based procedural content generation: A taxonomy and survey. IEEE Transactions on Computational Intelligence and AI in Games, 3(3), 172–186. https://doi.org/10.1109/TCIAIG.2011.2148116</li></ol></div>
+<div class="disclose" id="ai"><h2>生成式 AI 使用声明</h2>
+<p>本作品集的写作使用了生成式人工智能工具。工具参与的范围限于：章节结构梳理、公开文献出处核对、图表草图绘制以及网页排版。工具输出未直接作为最终文本采用，全部内容均经人工复核后定稿。</p>
+<p>需要说明的边界是：项目事实来自作者的毕业设计与 GitHub 仓库记录，外部数据来自文末六份公开材料；研究判断、方案设计与反思结论由作者独立作出。工具曾依据仓库时间戳生成一段关于创作时间的表述，因与事实不符已删除；参考文献按 APA 第七版重新整理，DOI 与机构作者均回溯原始来源核对。</p>
+<p>作者对本作品集的事实、引用与最终表述负责。（2026 年 11 月 29 日）</p>
+</div>
+</div></main>
+<footer><div class="wrap">INT6140 · 工作与人力的未来趋势 · 个人数字化反思作品集 · <a href="https://github.com/Tianlinx/Tianlinx.github.io">源码仓库 ↗</a></div></footer>
+</body></html>
