@@ -1,6 +1,6 @@
 # 从做卡牌到定规则：生成式 AI 如何重写游戏开发者的技能图谱
 
-INT6140 个人数字化反思作品集（ePortfolio）。
+个人数字化反思作品集（ePortfolio）。
 
 - 公开网址：https://tianlinx.github.io/
 - 归档 PDF：见仓库内 `report.pdf` 与课程提交包
